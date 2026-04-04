@@ -1,0 +1,281 @@
+/* Main Page */ 
+:root {
+    --bg-pastel: #fdf0d5;
+    --vault-body: #ffffff;
+    --accent-purple: #b583ff;
+    --accent-dark: #9366eb;
+    --display-bg: #403d39;
+    --key-color: #fff1f2;
+}
+
+body {
+    background-color: var(--bg-pastel);
+    margin: 0;
+    font-family: 'Arial Rounded MT Bold', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.page {
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    position: absolute;
+}
+
+.hidden {
+    opacity: 0;
+    transform: scale(0.8);
+    pointer-events: none;
+}
+
+/* Vault UI Styles */
+.vault-interface {
+    background: var(--vault-body);
+    padding: 40px;
+    border-radius: 50px;
+    box-shadow: 0 15px 0px #ead7b1, 0 30px 60px rgba(0,0,0,0.08);
+    width: 340px;
+    border: 10px solid white;
+}
+
+.display-screen {
+    background: var(--display-bg);
+    height: 70px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent-purple);
+    font-size: 1.8rem;
+    letter-spacing: 8px;
+    border: 4px solid #eee;
+}
+
+.numpad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.key {
+    background: var(--key-color);
+    border: none;
+    padding: 22px;
+    border-radius: 20px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #6d6875;
+    cursor: pointer;
+    box-shadow: 0 6px 0 #efd3d7;
+}
+
+.key:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #efd3d7;
+}
+
+.key.enter { background: var(--accent-purple); color: white; box-shadow: 0 6px 0 var(--accent-dark); }
+
+/* Inner content */
+.inner-content {
+    background: white;
+    padding: 40px;
+    border-radius: 40px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    width: 380px; /* Matching the card width in your pic */
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between; /* Pushes header to top, button to bottom */
+    text-align: center;
+}
+
+.welcome-header h1 {
+    margin-bottom: 10px;
+    font-size: 1.8rem;
+}
+
+.welcome-header p {
+    margin: 5px 0;
+    color: #666;
+}
+
+.instruction {
+    font-size: 0.9rem;
+    font-weight: bold;
+    margin-top: 10px !important;
+}
+
+/* The Heart Alignment */
+.heart-container {
+    flex-grow: 1; /* Takes up the middle space */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.heart-btn {
+    font-size: 4.5rem;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    user-select: none;
+    /* Optional: subtle pulse */
+    animation: heartBeat 1.5s infinite;
+}
+
+@keyframes heartBeat {
+    0% { transform: scale(1); }
+    14% { transform: scale(1.1); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.1); }
+    70% { transform: scale(1); }
+}
+
+/* Lock Vault Button */
+.back-btn {
+    background: #f0f0f0;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    color: #888;
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.back-btn:hover {
+    background: #e5e5e5;
+    color: #444;
+}
+
+/* Full screen backdrop */
+#letter-page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    /* Soft Gradient Background */
+    background: linear-gradient(135deg, #fdf0d5 0%, #ffccd5 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(8px);
+}
+
+/* The Letter Card */
+#letter-paper {
+    background: #fff9f0;
+    padding: 50px;
+    border-radius: 30px;
+    width: 90%;
+    max-width: 700px;
+    max-height: 85vh; /* Prevents it from being taller than the screen */
+    overflow-y: auto; /* Adds a scrollbar if the letter is long */
+    position: relative;
+    box-shadow: 0 0 30px rgba(255, 143, 163, 0.3);
+    border: 2px solid #ffccd5;
+}
+
+/* Typography */
+#letter-text {
+    font-family: 'Georgia', serif;
+    line-height: 1.8;
+    color: #444;
+}
+
+#letter-text h2 {
+    text-align: center;
+    color: #333;
+    font-size: 2rem;
+    margin-bottom: 20px;
+}
+
+/* Gaming Gallery Styling */
+.game-gallery {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin: 30px 0;
+}
+
+.game-photo {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.game-photo img {
+    width: 100%;
+    border-radius: 5px;
+    display: block;
+}
+
+.game-photo p {
+    font-size: 0.8rem;
+    text-align: center;
+    margin-top: 10px;
+    font-style: italic;
+}
+
+/* The "X" Button */
+.close-letter {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: #ff8fa3;
+    color: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.close-letter:hover {
+    background: #ff4d6d;
+    transform: rotate(90deg);
+}
+
+.signature {
+    text-align: right;
+    font-weight: bold;
+    margin-top: 40px;
+}
+
+#gif-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0.9); /* White-ish background for the GIF */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000; /* Higher than the letter */
+    flex-direction: column;
+}
+
+.gif-content img {
+    max-width: 300px;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.gif-content p {
+    margin-top: 20px;
+    font-family: 'Arial Rounded MT Bold', sans-serif;
+    color: #ff8fa3;
+    font-size: 1.2rem;
+    text-align: center;
+}

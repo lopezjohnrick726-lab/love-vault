@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cute 6-Pin Vault</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="vault-page" class="page">
+        <div class="vault-interface">
+            <div class="led-row">
+                <div class="led" id="led-1"></div>
+                <div class="led" id="led-2"></div>
+                <div class="led" id="led-3"></div>
+            </div>
+
+            <div class="display-screen" id="screen">_ _ _ _ _ _</div>
+            
+            <div class="numpad">
+                <button class="key" onclick="press('1')">1</button>
+                <button class="key" onclick="press('2')">2</button>
+                <button class="key" onclick="press('3')">3</button>
+                <button class="key" onclick="press('4')">4</button>
+                <button class="key" onclick="press('5')">5</button>
+                <button class="key" onclick="press('6')">6</button>
+                <button class="key" onclick="press('7')">7</button>
+                <button class="key" onclick="press('8')">8</button>
+                <button class="key" onclick="press('9')">9</button>
+                <button class="key clear" onclick="clearScreen()">C</button>
+                <button class="key" onclick="press('0')">0</button>
+                <button class="key enter" onclick="unlock()">OK</button>
+            </div>
+        </div>
+    </div>
+
+<div id="inside-page" class="page hidden">
+    <div class="inner-content">
+        <div class="welcome-header">
+            <h1>✨ Welcome Siopao! ✨</h1>
+            <p>You’ve successfully opened my love vault.</p>
+            <p class="instruction">Touch the heart po to open the letter</p>
+        </div>
+        
+        <div class="heart-container">
+            <div class="heart-btn" onclick="openLetter()">❤️</div>
+        </div>
+
+        <div class="footer-action">
+            <button class="back-btn" onclick="lockVault()">Lock Vault</button>
+        </div>
+    </div>
+</div>
+
+<div id="letter-page" class="hidden">
+    <div id="letter-paper">
+        <button class="close-letter" onclick="closeLetter()">✕</button>
+        <div id="letter-text">
+            <h2>My Dearest Siopao,</h2>
+            <p>
+                First of all I want to greet you a Happy 1st monthsary, I know that we're both not expecting this to happen but here we are celebrating our first motmot hihi. I just want to say how lucky I am to be a part of your life. I know na marami kang ganap sa buhay mo like being the good daughter and grand-daughter, understanding friend, genius student, extroverted admin/owner and especially being the mother of your babies. Just by saying that makes me ask myself na "Loh? singit pa ba ako sa buhay neto?" HAHAHAHAHA natatawa lang ako pero nadagdagan kita ng responsibilidad which is being the "perfect girlfriend". Hindi ko naman siya sinasadya talaga but I guess it's my time to believe in the saying "expect the unexpected" na kung saan napaamin mo ako ng sobrang dali and without me even noticing na nag-confess na pala ako ng nararamdaman ko. Sabi ko sa sarili ko "Casual lang 'to, friendly lang talaga siya, huwag kang mag-aassume John Rick please..." kaso nag-rant abt sa uling hshshs ayun... "Ay? comfy na siya sa'kin? I love this..." then I cannot help it na but to fall harder and harder every time... and here we are Baobei... You and Me, thinking about our future, your dreams making space for me, and me reformulating mine with you, us planning about Ate Aly and Kuya Sly. Never ever I have thought na maiisip ko sarili ko na sobrang clear like this with you. Delulu? Yes. But I want to be able to make it with you. You are now part of my life, I also know that this is once in a lifetime opportunity lang, so I really want to make the best out of it. I won't let another man have their chances with you. You allowed me to be a part of your life. I'll make you my life. Words cannot express how much grateful and lucky I am to have you, so please let me show it thru my actions and affections.
+
+                <div class="game-photo">
+                    <img src="match1.jpg" alt="Win together">
+                    <p>Our first game together with proof on gc! 🎮</p>
+                </div>
+                Stop muna sa pakilig at baka matawag na naman na "bolero" HAHAHAHAHAHA. Spill ko lang, one thing about you that I found so cute and so genuine that I don't even know if sadya ba siya or what or kung aware ka ba or hindi, and that is your habit to check on me in my lane every single time. It makes me feel so grrrrrr HAHAHAHAHA... because of that I always tend to get a lead against my opponent which leads me to eventually winning my lane then being able to be impactful for the team. Wala ang random lang, for someone solo player like me I found it so freaking cute and I appreciate it so much. Now that you're aware of it please continue it lang hehe, it gives me this massive boosts and reminder na kasama kita sa laro so I need to chill and just enjoy it as our quality time rather than being competitive.
+                    
+                    <br> 
+                    <br>
+
+                I also want to say sorry po pala for those nights where sleep wins over me hehe. I don't really want it to happen because I know na sa gabi lang talaga tayo nagiging full focus sa isa't-isa, like gabi hanggang madaling araw talaga peak natin mag-usap and quality time tapos gano'n pa. I know na for you it's okay and I'm aware of it, I just feel guilt going to sleep without even saying proper goodnights and kisses and hugs kahit virtual and it makes me so guilty tuwing umaga but I know naman na you understand so somewhat gumagaan loob ko kapag naaalala ko siya. I'm looking forward at our future where one of my main goals is to sleep with you on one bed then providing the actual hugs and kisses in person while I wait you to fall asleep first so that I can enjoy looking at your adorable face asking my self "Ano ginawa ko para mapasagot 'to?" HAHAHAHA. Our distance sucks but siguro ayun 'yung paraan for us to crave each other para kapag in person na masulit natin, so let's keep looking forward for that future hehe.
+                   
+                    <br>
+                    <br>
+
+                <div class="game-photo">
+                    <img src="match2.jpg" alt="Clutch moment">
+                    <p>My start of pang-aasar hehe ✨</p>
+                </div>
+                Remember that when I first ragebaited you by banning your main champ HAHAHAHAHA... This is the start pala of my ragebaiting serye with you which eventually leads to lifetime ragebaiting na HAHAHAHAHAHA. Binan 'yung hero habang nasa cr eh... "Puro ka Hello Kitty ah... Ban ka sa'kin" HAHAHAHAHAHA. Ramdam ko inis at gigil mo d'yan eh pero panalo naman yata tayo d'yan so buti na lang. Win-Win situation pa rin and worth it ang pag-limit testing sa patience mo, one foot on death ako pero ang kapalit no'n is naramdaman ko cute side mo hehe.
+                    
+                    <br>
+                    <br>
+
+                I wish for us na sana mag-gm tayo agad this season para pwede na tayo mambalagbag sa higher stars. I know na kaya natin doon eh, busy lang talaga tayo which makes us unavailable to play and focus on our daily lives instead of just having our quality time gaming. I know din naman na beyond the game meron pa rin tayong individual goals na gusto ma-achieve and that is you maitaining your DL and me just enjoying my college life alongside you. This feels too much and nahihiya na rin ako somewhat so bitinin ko para sure na may next month pa blehhh HAHAHAHAHA.
+                   
+                    <br>
+                    <br>
+
+                Baobeiii, I'm really thankful for one whole month of just being alongside with you kahit virtually pa lang at the moment. I'm looking forward to the moment we meet personally so that we can do what we discuss and wanted to do to each other personally. Thank you again for everything Baobei. I love you so much, and I won't get tired of saying it again and again kahit pa sabihan mo ako ng bolero everytime hehe...
+                    
+                    <br>
+                    <br>
+
+                I love you so much Crystal Jane, you're the best thing that I could ever ask for...
+            </p>
+
+            <p class="signature">Forever yours, <br> Shion(Baobeiii)</p>
+        </div>
+    </div>
+</div>
+
+<div id="gif-overlay" class="hidden">
+    <div class="gif-content">
+        <img src="kiss.gif" alt="Cute Celebration">
+        <p>I Love You So Much, Baobei! 🎮❤️</p>
+    </div>
+</div>
+    <script src="script.js"></script>
+</body>
+</html>
